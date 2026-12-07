@@ -1,0 +1,58 @@
+.page {
+  width: min(100% - 3rem, 52rem);
+  margin-inline: auto;
+  padding-block: 4rem 6rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.description {
+  color: #c9c0b5;
+  line-height: 1.6;
+}
+
+.filmList {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.filmCard {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #211e1b;
+}
+
+.filmTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.filmDetails {
+  color: #c9c0b5;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: min(100% - 2rem, 52rem);
+    padding-block: 3rem 4rem;
+  }
+
+  .filmCard {
+    padding: 1rem;
+  }
+}
