@@ -9,7 +9,7 @@
 }
 
 .title {
-  margin: 0 0 0.5rem;
+  margin-bottom: 0.5rem;
   font-size: clamp(2.5rem, 8vw, 4rem);
   line-height: 1;
   letter-spacing: -0.06em;
@@ -20,6 +20,34 @@
   line-height: 1.6;
 }
 
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fieldGroup {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.textField,
+.selectField {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: #211e1b;
+}
+
 .filmList {
   display: grid;
   gap: 0.75rem;
@@ -28,31 +56,235 @@
 }
 
 .filmCard {
-  padding: 1.25rem 1.5rem;
+  display: block;
+  padding: 1.2rem 1.35rem;
   border: 1px solid var(--border);
   border-radius: 0.35rem;
   background: #211e1b;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.filmCard:hover {
+  border-color: var(--accent);
+  background: #26211e;
+}
+
+.filmCardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
 
 .filmTitle {
-  margin: 0 0 0.35rem;
   font-size: 1.15rem;
   font-weight: 600;
 }
 
+.savedBadge {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
 .filmDetails {
+  display: block;
+  margin-top: 0.4rem;
   color: #c9c0b5;
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
-@media (max-width: 480px) {
+.emptyState {
+  padding: 2rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.35rem;
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.emptyState p {
+  margin-bottom: 1rem;
+  color: #c9c0b5;
+}
+
+.resetButton {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.resetButton:hover {
+  background: #2a211e;
+}
+
+@media (max-width: 600px) {
   .page {
     width: min(100% - 2rem, 52rem);
     padding-block: 3rem 4rem;
   }
 
-  .filmCard {
-    padding: 1rem;
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailPage {
+  max-width: 44rem;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--accent);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.detailIntro {
+  margin-bottom: 1.5rem;
+}
+
+.filmFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 1.25rem;
+}
+
+.filmFacts div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.filmFacts dt {
+  color: #c9c0b5;
+  font-size: 0.85rem;
+}
+
+.filmFacts dd {
+  font-weight: 600;
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.actionButton {
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--background);
+  background: var(--accent);
+  font-weight: 650;
+}
+
+.actionButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.actionButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.savedMessage {
+  color: #c9c0b5;
+  font-size: 0.9rem;
+}
+
+.detailSection {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.sectionTitle {
+  margin-bottom: 0.45rem;
+  font-size: 1.3rem;
+}
+
+.sectionDescription {
+  margin-bottom: 1rem;
+  color: #c9c0b5;
+  line-height: 1.55;
+}
+
+.logForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.9rem;
+}
+
+.formField {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.formField label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.formField input,
+.formField select {
+  min-height: 2.75rem;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: #211e1b;
+}
+
+.formNotice {
+  margin-top: 0.9rem;
+  color: var(--accent);
+}
+
+.historyList {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: #211e1b;
+}
+
+@media (max-width: 600px) {
+  .logForm {
+    grid-template-columns: 1fr;
+  }
+
+  .historyItem {
+    flex-direction: column;
+    gap: 0.25rem;
   }
 }
