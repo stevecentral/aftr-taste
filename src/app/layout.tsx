@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LibraryProvider } from "./library-provider";
+import SiteNavigation from "./site-navigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,35 +20,24 @@ export const metadata: Metadata = {
     default: "AftrTaste",
     template: "%s | AftrTaste",
   },
-  description: "A social diary for films, albums, and TV.",
+  description: "A personal Journal for films.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
-        <header className="site-header">
-          <div className="site-header-inner">
-            <Link className="site-wordmark" href="/">
-              AftrTaste
-            </Link>
-            <nav className="site-nav" aria-label="Main navigation">
-              <Link className="site-nav-link" href="/">
-                Home
+        <LibraryProvider>
+          <header className="site-header">
+            <div className="site-header-inner">
+              <Link className="site-wordmark" href="/">
+                AftrTaste
               </Link>
-              <Link className="site-nav-link" href="/films">
-                Films
-              </Link>
-              <Link className="site-nav-link" href="/watchlist">
-                Watchlist
-              </Link>
-              <Link className="site-nav-link" href="/journal">
-                Journal
-              </Link>
-            </nav>
-          </div>
-        </header>
-        <LibraryProvider>{children}</LibraryProvider>
+              <SiteNavigation />
+            </div>
+          </header>
+          {children}
+        </LibraryProvider>
       </body>
     </html>
   );

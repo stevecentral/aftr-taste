@@ -1,0 +1,150 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.navLink {
+  color: var(--foreground);
+  font-size: 0.95rem;
+  transition: color 150ms ease;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: var(--accent);
+}
+
+.logButton {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--background);
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.logButton:hover {
+  filter: brightness(1.08);
+}
+
+.dialog {
+  width: min(100% - 2rem, 38rem);
+  max-height: min(85vh, 50rem);
+  margin: auto;
+  padding: 1.4rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 72%);
+}
+
+.dialogHeader,
+.selectedFilmHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.dialogHeader h2 {
+  font-size: 1.4rem;
+}
+
+.closeButton,
+.backButton {
+  min-height: 2.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: transparent;
+}
+
+.closeButton:hover,
+.backButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.searchLabel {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.searchField {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: #211e1b;
+}
+
+.filmResults {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.filmResult {
+  display: grid;
+  width: 100%;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  text-align: left;
+  background: #211e1b;
+}
+
+.filmResult:hover {
+  border-color: var(--accent);
+}
+
+.filmResult span:first-child,
+.selectedFilmHeading h3 {
+  font-weight: 650;
+}
+
+.filmResult span:last-child,
+.selectedFilmHeading p,
+.emptySearch {
+  color: #c9c0b5;
+  font-size: 0.9rem;
+}
+
+.emptySearch {
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .navLink {
+    font-size: 0.87rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .selectedFilmHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

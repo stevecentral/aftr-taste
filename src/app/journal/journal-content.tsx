@@ -22,6 +22,7 @@ export default function JournalContent() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDate, setEditDate] = useState("");
   const [editRating, setEditRating] = useState("");
+  const [editReview, setEditReview] = useState("");
   const [notice, setNotice] = useState("");
 
   const entries: EntryWithFilm[] = journalEntries
@@ -41,6 +42,7 @@ export default function JournalContent() {
     setEditingId(entry.id);
     setEditDate(entry.watchedOn);
     setEditRating(entry.rating === null ? "" : String(entry.rating));
+    setEditReview(entry.reviewText);
     setNotice("");
   }
 
@@ -53,6 +55,7 @@ export default function JournalContent() {
     updateJournalEntry(entryId, {
       watchedOn: editDate,
       rating: editRating === "" ? null : Number(editRating),
+      reviewText: editReview.trim(),
     });
     setEditingId(null);
     setNotice("Journal entry updated.");
@@ -83,7 +86,7 @@ export default function JournalContent() {
 
       {!isLoaded ? (
         <p className={styles.status} role="status">
-          Loading your journal…
+          Loading your Journal…
         </p>
       ) : entries.length > 0 ? (
         <ul className={styles.list}>
@@ -97,18 +100,24 @@ export default function JournalContent() {
                     </h2>
                     <p className={styles.entryDetails}>
                       Watched {entry.watchedOn}
+                      {entry.isRewatch && (
+                        <span className={styles.rewatchBadge}>Rewatch</span>
+                      )}
                       <span aria-hidden="true"> · </span>
                       {entry.rating === null
                         ? "No rating"
                         : `${entry.rating} / 5`}
                     </p>
+                    {entry.reviewText && (
+                      <p className={styles.reviewText}>{entry.reviewText}</p>
+                    )}
                   </div>
                   <div className={styles.actions}>
                     <button
                       className={styles.secondaryButton}
                       type="button"
                       disabled={!isLoaded}
-                      aria-label={`Edit journal entry for ${film.title} on ${entry.watchedOn}`}
+                      aria-label={`Edit Journal entry for ${film.title} on ${entry.watchedOn}`}
                       onClick={() => startEditing(entry)}
                     >
                       Edit
@@ -117,7 +126,7 @@ export default function JournalContent() {
                       className={styles.secondaryButton}
                       type="button"
                       disabled={!isLoaded}
-                      aria-label={`Delete journal entry for ${film.title} on ${entry.watchedOn}`}
+                      aria-label={`Delete Journal entry for ${film.title} on ${entry.watchedOn}`}
                       onClick={() => deleteEntry(entry.id)}
                     >
                       Delete
@@ -162,6 +171,17 @@ export default function JournalContent() {
                         ))}
                       </select>
                     </div>
+                    <div className={styles.formField}>
+                      <label htmlFor={`edit-review-${entry.id}`}>
+                        Review (optional)
+                      </label>
+                      <textarea
+                        id={`edit-review-${entry.id}`}
+                        value={editReview}
+                        onChange={(event) => setEditReview(event.target.value)}
+                        rows={3}
+                      />
+                    </div>
                     <div className={styles.editActions}>
                       <button
                         className={styles.saveButton}
@@ -186,8 +206,8 @@ export default function JournalContent() {
         </ul>
       ) : (
         <section className={styles.emptyState}>
-          <h2>Your journal is empty</h2>
-          <p>Open a film and log a watch to start your journal.</p>
+          <h2>Your Journal is empty</h2>
+          <p>Open a film and log a watch to start your Journal.</p>
           <Link className={styles.browseLink} href="/films">
             Browse films
           </Link>

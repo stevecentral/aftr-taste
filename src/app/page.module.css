@@ -49,6 +49,13 @@
   filter: brightness(1.08);
 }
 
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
 .section {
   margin-top: 3.5rem;
 }
@@ -120,6 +127,26 @@
   color: #c9c0b5;
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+.rewatchBadge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.emptyRecent {
+  padding: 1.2rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.35rem;
+  color: #c9c0b5;
+  line-height: 1.6;
 }
 
 .recentList {

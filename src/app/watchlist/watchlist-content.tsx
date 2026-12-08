@@ -22,7 +22,7 @@ export default function WatchlistContent() {
 
       {!isLoaded ? (
         <p className={styles.status} role="status">
-          Loading your watchlist…
+          Loading your Watchlist…
         </p>
       ) : watchlist.length > 0 ? (
         <ul className={styles.list}>
@@ -41,7 +41,7 @@ export default function WatchlistContent() {
                   className={styles.removeButton}
                   type="button"
                   disabled={!isLoaded}
-                  aria-label={`Remove ${film.title} from watchlist`}
+                  aria-label={`Remove ${film.title} from Watchlist`}
                   onClick={() => removeFromWatchlist(film.id)}
                 >
                   Remove
@@ -52,7 +52,7 @@ export default function WatchlistContent() {
         </ul>
       ) : (
         <section className={styles.emptyState}>
-          <h2>Your watchlist is empty</h2>
+          <h2>Your Watchlist is empty</h2>
           <p>Save a film here when you find something you want to watch.</p>
           <Link className={styles.browseLink} href="/films">
             Browse films

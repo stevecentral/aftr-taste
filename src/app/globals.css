@@ -75,21 +75,6 @@ select:focus-visible {
   letter-spacing: -0.04em;
 }
 
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.site-nav-link {
-  color: var(--foreground);
-  font-size: 0.95rem;
-  transition: color 150ms ease;
-}
-
-.site-nav-link:hover,
-.site-nav-link:focus-visible,
 .site-wordmark:hover,
 .site-wordmark:focus-visible {
   color: var(--accent);
@@ -102,15 +87,6 @@ select:focus-visible {
     gap: 0.75rem;
   }
 
-  .site-nav {
-    flex-basis: 100%;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .site-nav-link {
-    font-size: 0.9rem;
-  }
 }
 
 .storage-alert {

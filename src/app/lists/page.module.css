@@ -1,0 +1,190 @@
+.page {
+  width: min(100% - 3rem, 52rem);
+  margin-inline: auto;
+  padding-block: 4rem 6rem;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.title {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.description,
+.status {
+  color: #c9c0b5;
+  line-height: 1.6;
+}
+
+.createForm {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #211e1b;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.createFields {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.textField {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: #191715;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: transparent;
+  font-weight: 600;
+}
+
+.primaryButton {
+  border-color: var(--accent);
+  color: var(--background);
+  background: var(--accent);
+}
+
+.primaryButton:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.notice {
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.listGrid {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.listCard {
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: #211e1b;
+}
+
+.listHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.listTitle {
+  margin-bottom: 0.3rem;
+  font-size: 1.2rem;
+}
+
+.listCount,
+.emptyList {
+  color: #c9c0b5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filmList {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.filmList a:hover {
+  color: var(--accent);
+}
+
+.emptyList {
+  margin-top: 1rem;
+}
+
+.renameForm {
+  display: grid;
+  flex: 1;
+  gap: 0.55rem;
+}
+
+.emptyState {
+  padding: 2rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.35rem;
+}
+
+.emptyState h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.emptyState p {
+  margin-bottom: 1rem;
+  color: #c9c0b5;
+  line-height: 1.6;
+}
+
+.textLink {
+  color: var(--accent);
+}
+
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(100% - 2rem, 52rem);
+    padding-block: 3rem 4rem;
+  }
+
+  .createFields,
+  .listHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

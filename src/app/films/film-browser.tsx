@@ -20,7 +20,7 @@ function isSortOrder(value: string): value is SortOrder {
 export default function FilmBrowser() {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("title-asc");
-  const { watchlistIds } = useLibrary();
+  const { filmRatings, watchedIds, watchlistIds } = useLibrary();
   const normalizedSearch = search.trim().toLowerCase();
 
   const visibleFilms = films
@@ -43,7 +43,7 @@ export default function FilmBrowser() {
       <header className={styles.intro}>
         <h1 className={styles.title}>Films</h1>
         <p className={styles.description}>
-          Find a film, or open one to add it to your list or journal.
+          Find a film, or open one to add it to your Watchlist or Journal.
         </p>
       </header>
 
@@ -92,7 +92,15 @@ export default function FilmBrowser() {
                 <span className={styles.filmCardTop}>
                   <span className={styles.filmTitle}>{film.title}</span>
                   {watchlistIds.includes(film.id) && (
-                    <span className={styles.savedBadge}>On watchlist</span>
+                    <span className={styles.savedBadge}>On Watchlist</span>
+                  )}
+                  {watchedIds.includes(film.id) && (
+                    <span className={styles.savedBadge}>Watched</span>
+                  )}
+                  {filmRatings[film.id] !== undefined && (
+                    <span className={styles.savedBadge}>
+                      {filmRatings[film.id]} / 5
+                    </span>
                   )}
                 </span>
                 <span className={styles.filmDetails}>

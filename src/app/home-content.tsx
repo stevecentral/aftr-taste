@@ -27,45 +27,67 @@ export default function HomeContent() {
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
-        <p className={styles.eyebrow}>A personal media diary</p>
+        <p className={styles.eyebrow}>A personal film Journal</p>
         <h1 className={styles.title}>AftrTaste</h1>
         <p className={styles.description}>
-          Keep the films, albums, and TV that stay with you.
+          Keep the films that stay with you.
         </p>
         <Link className={styles.primaryLink} href="/films">
           Browse all films
         </Link>
+        <div className={styles.quickLinks}>
+          <Link className={styles.textLink} href="/watchlist">
+            Your Watchlist
+          </Link>
+          <Link className={styles.textLink} href="/lists">
+            Your Lists
+          </Link>
+          <Link className={styles.textLink} href="/journal">
+            Your Journal
+          </Link>
+        </div>
       </section>
 
-      {isLoaded && recentWatches.length > 0 && (
+      {isLoaded && (
         <section className={styles.section} aria-labelledby="recent-title">
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Your journal</p>
+              <p className={styles.eyebrow}>Your Journal</p>
               <h2 className={styles.sectionTitle} id="recent-title">
                 Recent watches
               </h2>
             </div>
             <Link className={styles.textLink} href="/journal">
-              View journal
+              View Journal
             </Link>
           </div>
-          <ul className={styles.recentList}>
-            {recentWatches.map(({ entry, film }) => (
-              <li key={entry.id}>
-                <Link
-                  className={styles.recentCard}
-                  href={`/films/${film.id}`}
-                >
-                  <span className={styles.recentTitle}>{film.title}</span>
-                  <span className={styles.recentMeta}>
-                    Watched {entry.watchedOn}
-                    {entry.rating !== null && ` · ${entry.rating} / 5`}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {recentWatches.length > 0 ? (
+            <ul className={styles.recentList}>
+              {recentWatches.map(({ entry, film }) => (
+                <li key={entry.id}>
+                  <Link
+                    className={styles.recentCard}
+                    href={`/films/${film.id}`}
+                  >
+                    <span className={styles.recentTitle}>
+                      {film.title}
+                      {entry.isRewatch && (
+                        <span className={styles.rewatchBadge}>Rewatch</span>
+                      )}
+                    </span>
+                    <span className={styles.recentMeta}>
+                      Watched {entry.watchedOn}
+                      {entry.rating !== null && ` · ${entry.rating} / 5`}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.emptyRecent}>
+              No Journal entries yet. Log a watch to start your Journal.
+            </p>
+          )}
         </section>
       )}
 

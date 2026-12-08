@@ -207,6 +207,24 @@
   opacity: 0.6;
 }
 
+.secondaryAction {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: transparent;
+}
+
+.secondaryAction:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.secondaryAction:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .savedMessage {
   color: #c9c0b5;
   font-size: 0.9rem;
@@ -228,32 +246,44 @@
   line-height: 1.55;
 }
 
-.logForm {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+.ratingActions,
+.listMemberships {
+  display: flex;
+  flex-wrap: wrap;
   align-items: end;
-  gap: 0.9rem;
+  gap: 0.7rem;
 }
 
-.formField {
+.ratingField {
   display: grid;
+  min-width: min(100%, 12rem);
   gap: 0.45rem;
-}
-
-.formField label {
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.formField input,
-.formField select {
+.ratingField select {
   min-height: 2.75rem;
-  min-width: 0;
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 0.3rem;
   color: var(--foreground);
   background: #211e1b;
+}
+
+.listMemberships {
+  align-items: center;
+  padding: 0;
+  list-style: none;
+}
+
+.inlineLink {
+  color: var(--accent);
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .formNotice {
@@ -269,22 +299,33 @@
 }
 
 .historyItem {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  gap: 0.4rem;
   padding: 0.8rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 0.3rem;
   background: #211e1b;
 }
 
-@media (max-width: 600px) {
-  .logForm {
-    grid-template-columns: 1fr;
-  }
+.rewatchBadge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
 
+.reviewText {
+  margin-top: 0.35rem;
+  color: #c9c0b5;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
   .historyItem {
-    flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
 }

@@ -56,6 +56,26 @@
   font-size: 0.95rem;
 }
 
+.rewatchBadge {
+  display: inline-block;
+  margin-inline: 0.5rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.reviewText {
+  max-width: 42rem;
+  margin-top: 0.55rem;
+  color: #c9c0b5;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
 .actions,
 .editActions {
   display: flex;
@@ -104,7 +124,9 @@
 }
 
 .formField input,
-.formField select {
+.formField select,
+.formField textarea {
+  width: 100%;
   min-height: 2.75rem;
   min-width: 0;
   padding: 0.6rem 0.7rem;
@@ -112,6 +134,10 @@
   border-radius: 0.3rem;
   color: var(--foreground);
   background: #211e1b;
+}
+
+.formField textarea {
+  resize: vertical;
 }
 
 .editActions {
