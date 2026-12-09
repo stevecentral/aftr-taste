@@ -1,0 +1,127 @@
+.page {
+  width: min(100% - 3rem, 34rem);
+  margin-inline: auto;
+  padding-block: 4rem 6rem;
+}
+
+.intro {
+  margin-bottom: 1.8rem;
+}
+
+.title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+.description,
+.switchPrompt,
+.hint {
+  color: #c9c0b5;
+  line-height: 1.55;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  color: var(--foreground);
+  background: #211e1b;
+}
+
+.hint {
+  font-size: 0.85rem;
+}
+
+.submitButton {
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--background);
+  background: var(--accent);
+  font-weight: 650;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.error,
+.message {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.3rem;
+  line-height: 1.5;
+}
+
+.error {
+  background: #2a211e;
+}
+
+.message {
+  color: #c9c0b5;
+}
+
+.switchPrompt {
+  margin-top: 1.3rem;
+}
+
+.switchPrompt a {
+  color: var(--accent);
+}
+
+.switchPrompt a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.accountLink {
+  display: inline-block;
+  margin-block: 0.7rem 1rem;
+  color: var(--accent);
+}
+
+.accountLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.secondaryButton {
+  min-height: 2.65rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: transparent;
+}
+
+.secondaryButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: min(100% - 2rem, 34rem);
+    padding-block: 3rem 4rem;
+  }
+}

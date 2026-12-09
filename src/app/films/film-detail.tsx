@@ -4,14 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Film } from "@/data/films";
 import LogWatchForm from "@/app/log-watch-form";
+import { saveAccountRating } from "@/app/actions";
 import { useLibrary } from "@/app/library-provider";
 import styles from "./page.module.css";
 
-export default function FilmDetail({ film }: { film: Film }) {
+export default function FilmDetail({
+  film,
+  accountRating,
+}: {
+  film: Film;
+  accountRating: number | null;
+}) {
   const {
     addToWatchlist,
     addFilmToList,
-    filmRatings,
     isLoaded,
     likedFilmIds,
     lists,
@@ -25,11 +31,18 @@ export default function FilmDetail({ film }: { film: Film }) {
     journalEntries,
   } = useLibrary();
   const [ratingChoice, setRatingChoice] = useState<string | null>(null);
+  const [savedAccountRating, setSavedAccountRating] = useState(accountRating);
+  const [isSavingRating, setIsSavingRating] = useState(false);
+  const [ratingFeedback, setRatingFeedback] = useState<{
+    message: string;
+    signedOut?: boolean;
+  } | null>(null);
   const [notice, setNotice] = useState("");
   const isWatchlisted = watchlistIds.includes(film.id);
   const isWatched = watchedIds.includes(film.id);
   const isLiked = likedFilmIds.includes(film.id);
-  const currentRating = filmRatings[film.id] ?? null;
+  const currentRating =
+    savedAccountRating === null ? null : savedAccountRating / 2;
   const selectedRating =
     ratingChoice ?? (currentRating === null ? "" : String(currentRating));
   const filmEntries = journalEntries
@@ -112,7 +125,8 @@ export default function FilmDetail({ film }: { film: Film }) {
           Rate film
         </h2>
         <p className={styles.sectionDescription}>
-          Your current rating is separate from your Journal entries.
+          This rating appears on your public profile and is separate from your
+          Journal entries.
           {currentRating !== null && ` Current rating: ${currentRating} / 5.`}
         </p>
         <div className={styles.ratingActions}>
@@ -121,7 +135,7 @@ export default function FilmDetail({ film }: { film: Film }) {
             <select
               id="current-film-rating"
               value={selectedRating}
-              disabled={!isLoaded}
+              disabled={!isLoaded || isSavingRating}
               onChange={(event) => setRatingChoice(event.target.value)}
             >
               <option value="">No rating</option>
@@ -139,33 +153,95 @@ export default function FilmDetail({ film }: { film: Film }) {
             type="button"
             disabled={
               !isLoaded ||
+              isSavingRating ||
               selectedRating === "" ||
               Number(selectedRating) === currentRating
             }
-            onClick={() => {
-              const nextRating = Number(ratingChoice);
-              setFilmRating(film.id, nextRating);
-              setRatingChoice(null);
-              setNotice(
-                `Current rating set to ${nextRating} / 5. No Journal entry was added.`,
-              );
+            onClick={async () => {
+              const nextRating = Math.round(Number(selectedRating) * 2);
+              setIsSavingRating(true);
+              setRatingFeedback(null);
+              try {
+                const result = await saveAccountRating(
+                  film.stableId,
+                  nextRating,
+                );
+                if (!result.ok) {
+                  setRatingFeedback({
+                    message: result.message,
+                    signedOut: result.signedOut,
+                  });
+                  return;
+                }
+
+                setSavedAccountRating(result.rating);
+                setFilmRating(
+                  film.id,
+                  result.rating === null ? null : result.rating / 2,
+                );
+                setRatingChoice(null);
+                setRatingFeedback({ message: "Rating saved to your account." });
+              } catch (error) {
+                console.error("Could not save your AftrTaste rating.", error);
+                setRatingFeedback({
+                  message: "Could not save your rating. Please try again.",
+                });
+              } finally {
+                setIsSavingRating(false);
+              }
             }}
           >
-            Save rating
+            {isSavingRating ? "Saving…" : "Save rating"}
           </button>
           <button
             className={styles.secondaryAction}
             type="button"
-            disabled={!isLoaded || currentRating === null}
-            onClick={() => {
-              setFilmRating(film.id, null);
-              setRatingChoice(null);
-              setNotice("Current rating cleared.");
+            disabled={!isLoaded || isSavingRating || currentRating === null}
+            onClick={async () => {
+              setIsSavingRating(true);
+              setRatingFeedback(null);
+              try {
+                const result = await saveAccountRating(film.stableId, null);
+                if (!result.ok) {
+                  setRatingFeedback({
+                    message: result.message,
+                    signedOut: result.signedOut,
+                  });
+                  return;
+                }
+
+                setSavedAccountRating(null);
+                setFilmRating(film.id, null);
+                setRatingChoice(null);
+                setRatingFeedback({
+                  message: "Rating removed from your profile.",
+                });
+              } catch (error) {
+                console.error("Could not remove your AftrTaste rating.", error);
+                setRatingFeedback({
+                  message: "Could not remove your rating. Please try again.",
+                });
+              } finally {
+                setIsSavingRating(false);
+              }
             }}
           >
             Clear rating
           </button>
         </div>
+        {ratingFeedback && (
+          <p
+            className={styles.formNotice}
+            role={ratingFeedback.signedOut ? "alert" : "status"}
+          >
+            {ratingFeedback.message}{" "}
+            {ratingFeedback.signedOut && (
+              <Link className={styles.inlineLink} href="/sign-in">
+                Sign in
+              </Link>
+            )}
+          </p>
+        )}
       </section>
 
       <section className={styles.detailSection} aria-labelledby="add-to-list-title">

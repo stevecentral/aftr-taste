@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { films } from "@/data/films";
+import { getCurrentAccountRating } from "@/lib/accounts";
 import FilmDetail from "../film-detail";
 
 type FilmPageProps = {
@@ -21,7 +22,8 @@ export async function generateMetadata({
   return { title: film?.title ?? "Film not found" };
 }
 
-export default function FilmPage({ params }: FilmPageProps) {
+export default async function FilmPage({ params }: FilmPageProps) {
+  const { id } = await params;
   return (
     <Suspense
       fallback={
@@ -30,19 +32,18 @@ export default function FilmPage({ params }: FilmPageProps) {
         </main>
       }
     >
-      {params.then(({ id }) => (
-        <FilmById id={id} />
-      ))}
+      <FilmById id={id} />
     </Suspense>
   );
 }
 
-function FilmById({ id }: { id: string }) {
+async function FilmById({ id }: { id: string }) {
   const film = films.find((item) => item.id === id);
 
   if (!film) {
     notFound();
   }
 
-  return <FilmDetail film={film} />;
+  const accountRating = await getCurrentAccountRating(film.stableId);
+  return <FilmDetail film={film} accountRating={accountRating} />;
 }

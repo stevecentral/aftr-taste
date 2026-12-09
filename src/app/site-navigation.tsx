@@ -56,6 +56,9 @@ export default function SiteNavigation() {
         <Link className={styles.navLink} href="/journal">
           Journal
         </Link>
+        <Link className={styles.navLink} href="/account">
+          Account
+        </Link>
         <button
           className={styles.logButton}
           type="button"
